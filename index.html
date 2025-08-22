@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artes do Ro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #DFD8C8; /* Um tom de fundo geral mais neutro e artístico */
+        }
+
+        .header {
+            padding: 40px 20px; /* Aumentei o padding para dar espaço ao link */
+            text-align: center;
+            background-color: #F5F0E6;
+            border-bottom: 1px solid #D3C5AC;
+        }
+
+        .header-content {
+            display: inline-flex; /* Usamos inline-flex para o container ter a largura do conteúdo */
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            position: relative; /* ESSENCIAL para posicionar o link do Instagram em relação a este container */
+        }
+
+        /* Linhas decorativas ao lado do título */
+        .decorator {
+            width: 80px;
+            height: 1px;
+            background-color: #A08C6E;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin: 0;
+            color: #FFD700;
+            text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+        }
+
+        /* NOVA POSIÇÃO E ESTILO DO LINK DO INSTAGRAM */
+        .instagram-link {
+            position: absolute;
+            right: 0; /* Alinha à direita do container do título/decoradores */
+            bottom: -30px; /* Posiciona abaixo da linha do título */
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 1.1em;
+            color: #3B5998;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .instagram-link:hover {
+            color: #2a437a;
+        }
+
+        .gallery-wrap {
+            position: relative;
+            padding: 50px;
+        }
+
+        .gallery-wrap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('fundo.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .art-piece {
+            position: relative;
+        }
+
+        .frame {
+            background: #4E3C2B;
+            border: 15px solid #4E3C2B;
+            border-radius: 5px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3), inset 0 0 5px rgba(0,0,0,0.5);
+            line-height: 0;
+        }
+
+        .frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 2px solid #D3C5AC;
+        }
+
+        .preview-window {
+            position: absolute;
+            top: 50%;
+            left: 105%;
+            transform: translateY(-50%) scale(0.9);
+            width: 400px;
+            z-index: 10;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border: 1px solid #ddd;
+            visibility: hidden;
+            opacity: 0;
+            transition: transform 0.2s ease-out, opacity 0.2s ease-out, visibility 0s 0.2s;
+        }
+        
+        .preview-window img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .art-piece:hover .preview-window {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(-50%) scale(1);
+            transition-delay: 0.3s, 0.3s, 0s;
+        }
+
+        @media (min-width: 1150px) {
+            .gallery-grid .art-piece:nth-child(4n) .preview-window {
+                left: auto;
+                right: 105%;
+            }
+        }
+        @media (min-width: 850px) and (max-width: 1149px) {
+            .gallery-grid .art-piece:nth-child(3n) .preview-window {
+                left: auto;
+                right: 105%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="decorator"></div>
+            <h1>Artes do Ro</h1>
+            <div class="decorator"></div>
+            <a href="https://www.instagram.com/rodesenha" target="_blank" class="instagram-link">@rodesenha</a>
+        </div>
+    </header>
+
+    <div class="gallery-wrap">
+        <div class="gallery-grid">
+            </div>
+    </div>
+
+    <script>
+        const galleryGrid = document.querySelector('.gallery-grid');
+        const totalArtes = 20;
+
+        for (let i = 1; i <= totalArtes; i++) {
+            const imageName = `arte${i}.jpg`;
+
+            const artPiece = document.createElement('div');
+            artPiece.className = 'art-piece';
+
+            const frame = document.createElement('div');
+            frame.className = 'frame';
+            const smallImage = document.createElement('img');
+            smallImage.src = imageName;
+            smallImage.alt = `Arte ${i}`;
+            frame.appendChild(smallImage);
+
+            const previewWindow = document.createElement('div');
+            previewWindow.className = 'preview-window';
+            const largeImage = document.createElement('img');
+            largeImage.src = imageName;
+            largeImage.alt = `Arte ${i} - Ampliada`;
+            previewWindow.appendChild(largeImage);
+
+            artPiece.appendChild(frame);
+            artPiece.appendChild(previewWindow);
+
+            galleryGrid.appendChild(artPiece);
+        }
+    </script>
+
+</body>
+</html>
